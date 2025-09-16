@@ -1,0 +1,56 @@
+---
+version: "3"
+services:
+  dineout:  
+    container_name: cont-dine
+    build: ./dineout/
+    ports:
+     - "4444:80"
+    volumes:
+      - dineout_volume:/usr/share/nginx/html/ 
+    networks:
+      - dineout
+
+  food:  
+    container_name: cont-food
+    build: ./food/
+    ports:
+      - "1111:80"
+    volumes:
+      - food_volume:/usr/share/nginx/html/
+    networks:
+      - food
+
+  genie:  
+    container_name: cont-genie
+    build: ./genie/
+    ports:
+      - "1234:80"
+    volumes:
+      - genie_volume:/usr/share/nginx/html/
+    networks:
+      - genie
+
+  insta:  
+    container_name: cont-insta
+    build: ./insta/
+    ports:
+      - "3445:80"    
+    volumes:
+      - insta_volume:/usr/share/nginx/html/
+    networks:
+      - insta
+volumes:
+  dineout_volume:
+  insta_volume:
+  food_volume:
+  genie_volume:
+networks:
+  dineout:
+    driver: bridge
+  insta:
+    driver: bridge
+  food:
+    driver: bridge
+  genie:
+    driver: bridge
